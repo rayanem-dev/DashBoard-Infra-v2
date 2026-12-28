@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-28-458",
+    "date": "2026-12-28",
+    "title": "Version 6.126.0 — nouvelle page : Prestataires présents sur site (combien de personnes prises en charge sur une période, sans doublons)",
+    "changes": [
+      "Presents.gs existait déjà (logique testée : séjours entrée/départ, 28 jours par défaut, dédoublonnage nom+prénom) mais n'était branché nulle part : ni action dans Main.gs, ni page. Ajout de « case 'presents_donnees' » dans route_() et d'une page presents.html (période Du/Au, filtre par base, total dédoublonné et détail par entreprise).",
+      "Correctif découvert en branchant le module : presentsDonnees_() appelait enqEntrepriseDe_/enqContratDe_, deux fonctions qui n'existent que dans le projet Apps Script séparé de la Prise en charge (apps-script/prise-en-charge/Enquetes.gs) — jamais partagées avec la passerelle (apps-script/gateway/). Dupliquées à l'identique dans Presents.gs (presentsEntrepriseDe_/presentsContratDe_) : c'est ce qui rendait la fonction inutilisable avant ce correctif.",
+      "Pour qu'elle apparaisse dans le menu du portail, une ligne doit encore être ajoutée à la main dans l'onglet « Applications » du classeur (module: badges, nom, url: presents.html, niveau_min: 1).",
+      "606 tests sur la passerelle, tous passent (+1 : entreprise/contrat de l'option, organisme et « Visite sur site »)."
+    ]
+  },
+  {
     "id": "2026-12-24-457",
     "date": "2026-12-24",
     "title": "Version 6.125.2 — amélioration : numéro de contrat (Suivi CPM) tolérant aux espaces autour de « / » ou « - » (ex. « 56 / 2026 » = « 56/2026 »)",

@@ -223,5 +223,9 @@ window.AIDE = {
   'Fiche d’évaluation': { titre: 'Fiche d\'évaluation', img: 'fiche', video: 'fiche-evaluation',
     resume: 'Fiche mensuelle d\'évaluation d\'une entreprise : la cartouche se remplit depuis le Suivi CPM, le taux se calcule seul.',
     etapes: ['Choisissez le contrat : entrepreneur, montant, dates et délai sont repris du Suivi CPM. La liste est classée : contrats en exécution, puis hors contrat (préparation avant l\'exécution, levée des réserves après) ; les contrats infructueux ne sont jamais proposés.', 'Cliquez sur les cases (pourcentage par critère) : le taux global se met à jour.', '« Générer » crée le PDF et l\'archive ; l\'onglet des fiches permet de rouvrir, imprimer ou supprimer.'],
-    astuces: ['Les réponses sont conservées avec le PDF pour pouvoir rouvrir une fiche.'] }
+    astuces: ['Les réponses sont conservées avec le PDF pour pouvoir rouvrir une fiche.'] },
+  'presents.html': { titre: 'Prestataires présents sur site', img: 'repas-emporter',
+    resume: 'Combien de personnes ont été prises en charge sur une période (28 jours par défaut), sans compter deux fois une même personne saisie plusieurs fois.',
+    etapes: ['Choisissez la période (« Du » / « Au », 28 derniers jours par défaut) et « Calculer » : le total est le nombre de personnes distinctes dont la prise en charge est arrivée dans cette période, tous séjours confondus (en cours ou déjà terminés).', 'Le détail par entreprise liste les noms ; « Base » filtre sur une base d\'hébergement.', 'Les lignes non comptées (hors période, autre base) sont indiquées sous la liste.'],
+    astuces: ['Une même personne saisie deux fois (même nom et prénom, accents et ordre indifférents) n\'est comptée qu\'une fois, comme pour la génération de la prise en charge elle-même.'] }
 };

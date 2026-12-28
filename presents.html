@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prestataires présents sur site – Division Infrastructure RNS</title>
+<meta name="theme-color" content="#E85D04">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/charte.css">
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/garde.js"></script>
+<style>
+  .pv { max-width: 1000px; margin: 0 auto; padding: 16px 16px 40px; }
+  .carte { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-card); padding: 16px 18px; margin-bottom: 14px; }
+  .carte h2 { margin: 0 0 6px; font-size: 16px; } .carte p { margin: 0 0 12px; font-size: 13.5px; color: var(--text-muted); }
+  .barre { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .barre label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); margin-bottom: 3px; }
+  .barre input, .barre select { padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 9px; font: inherit; font-size: 14px; background: var(--surface); color: var(--text-dark); }
+  .btn-p { padding: 9px 16px; border: 0; border-radius: 10px; background: linear-gradient(135deg, var(--orange-main), var(--orange-light)); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .tuile-tot { text-align: center; padding: 22px 10px; }
+  .tuile-tot b { display: block; font-size: 52px; line-height: 1.05; color: var(--orange-main); }
+  .tuile-tot span { font-size: 13.5px; color: var(--text-muted); }
+  .ligne-ent { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .ligne-ent:last-child { border-bottom: 0; }
+  .ligne-ent .nom { font-weight: 600; font-size: 14px; } .ligne-ent .nom small { font-weight: 400; color: var(--text-muted); }
+  .ligne-ent .n { font-size: 15px; font-weight: 800; color: var(--orange-main); }
+  .perso { font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
+  .ok { font-size: 12.5px; color: #15803D; font-weight: 600; }
+  .vide { text-align: center; color: var(--text-muted); padding: 30px 10px; }
+  .exclus { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="bandeau-inner">
+  <div class="logo-area"><div class="logo-circle">🏕️</div>
+    <div class="logo-text"><h1>Prestataires présents sur site</h1><p>Sonatrach · RNS · Division Infrastructure</p></div></div>
+  <div class="bandeau-droite"><a class="btn-ghost" href="portail.html" style="text-decoration:none">← Retour au portail</a></div>
+</div></header>
+<div id="demo" class="demo-banner" hidden>MODE DÉMO — données fictives</div>
+<main class="pv">
+  <div class="carte">
+    <h2>Personnes prises en charge sur une période</h2>
+    <p>D'après les prises en charge hébergées (Journal_PEC) : une même personne (nom + prénom) n'est comptée qu'une
+      seule fois sur la période, même saisie plusieurs fois. 28 jours par défaut (durée par défaut d'une prise en
+      charge).</p>
+    <div class="barre">
+      <div><label for="f-du">Du</label><input type="date" id="f-du"></div>
+      <div><label for="f-au">Au</label><input type="date" id="f-au"></div>
+      <div><label for="f-base">Base</label><select id="f-base"><option value="">Toutes</option></select></div>
+      <button class="btn-p" id="b-calc" type="button">Calculer</button>
+      <span id="ok" class="ok" role="status"></span>
+    </div>
+  </div>
+  <div class="carte tuile-tot"><b id="n-tot">—</b><span id="n-lib">personnes prises en charge sur la période</span></div>
+  <div class="carte">
+    <h2>Par entreprise</h2>
+    <div id="liste"></div>
+    <p class="vide" id="vide" hidden>Aucune prise en charge sur cette période.</p>
+    <p class="exclus" id="exclus" hidden></p>
+  </div>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  if (window.Api && Api.demo) $('demo').hidden = false;
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function dire(t, mauvais) { var o = $('ok'); o.textContent = t; o.style.color = mauvais ? '#B42318' : ''; }
+  var auj = new Date(); $('f-au').value = iso(auj);
+  var du = new Date(auj.getTime()); du.setUTCDate(du.getUTCDate() - 28); $('f-du').value = iso(du);
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function calculer() {
+    var regDu = $('f-du').value, regAu = $('f-au').value, base = $('f-base').value;
+    if (!regDu || !regAu) { dire('Indiquez les deux dates.', true); return; }
+    dire('Calcul…');
+    Api.call('presents_donnees', { date: regAu, toutes: true, reg_du: regDu, reg_au: regAu, base: base || undefined }).then(function (r) {
+      dire(''); $('n-tot').textContent = r.total; $('n-lib').textContent = r.total > 1 ? 'personnes prises en charge sur la période' : 'personne prise en charge sur la période';
+      var sel = $('f-base'), cur = sel.value; sel.textContent = ''; var o0 = el('option', null, 'Toutes'); o0.value = ''; sel.appendChild(o0);
+      (r.bases || []).forEach(function (b) { var o = el('option', null, b); o.value = b; sel.appendChild(o); }); sel.value = (r.bases || []).indexOf(cur) !== -1 ? cur : '';
+      var l = $('liste'); l.textContent = ''; $('vide').hidden = !!r.entreprises.length;
+      r.entreprises.forEach(function (e) {
+        var d = el('div', 'ligne-ent'), g = el('div');
+        g.appendChild(el('div', 'nom', e.entreprise + (e.contrat ? '' : ''))); if (e.contrat) g.lastChild.appendChild(el('small', null, '  ' + e.contrat));
+        g.appendChild(el('div', 'perso', e.personnes.map(function (p) { return p.nom + ' ' + p.prenom; }).join(', ')));
+        d.appendChild(g); d.appendChild(el('div', 'n', String(e.personnes.length))); l.appendChild(d);
+      });
+      var ex = r.exclus || {}, exTxt = [];
+      if (ex.sorti) exTxt.push(ex.sorti + ' déjà sorti(s) de la période (prise en charge expirée)');
+      if (ex.avant) exTxt.push(ex.avant + ' arrivée(s) après la date de référence');
+      if (ex.autre_base) exTxt.push(ex.autre_base + ' sur une autre base');
+      $('exclus').hidden = !exTxt.length; $('exclus').textContent = exTxt.length ? 'Non comptés : ' + exTxt.join(' ; ') + '.' : '';
+    }).catch(function (e) { dire(e.message, true); });
+  }
+  $('b-calc').onclick = calculer;
+  calculer();
+})();
+</script>
+<script src="js/pied.js"></script>
+</body>
+</html>
