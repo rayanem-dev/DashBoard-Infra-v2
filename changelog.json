@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-30-459",
+    "date": "2026-12-30",
+    "title": "Version 6.126.1 — Prise en charge : liste « Fichiers à imprimer » étendue à 150 documents",
+    "changes": [
+      "La liste des documents générés (PEC, autorisation, macaron) sur la page Prise en charge ne gardait que les 60 plus récents (listerFichiersGeneres(), triés du plus récent au plus ancien) ; portée à 150 pour qu'un prestataire actif retrouve plus facilement un document un peu plus ancien sans attendre un nouvel export.",
+      "61 tests sur la prise en charge, 606 sur la passerelle, tous passent."
+    ]
+  },
+  {
     "id": "2026-12-28-458",
     "date": "2026-12-28",
     "title": "Version 6.126.0 — nouvelle page : Prestataires présents sur site (combien de personnes prises en charge sur une période, sans doublons)",
