@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-31-460",
+    "date": "2026-12-31",
+    "title": "Version 6.126.2 — Impression de la demande de modification de planning corrigée",
+    "changes": [
+      "L'impression / export PDF de « Demande de modification de planning » affichait l'avatar du compte et la jauge des jours de rotation (pastilles fixes ajoutées par pied.js), en plus de la barre d'outils déjà masquée : feuille d'impression passée en liste blanche (tout masquer sauf la feuille du document), comme sur les autres pages d'impression du portail."
+    ]
+  },
+  {
     "id": "2026-12-30-459",
     "date": "2026-12-30",
     "title": "Version 6.126.1 — Prise en charge : liste « Fichiers à imprimer » étendue à 150 documents",
